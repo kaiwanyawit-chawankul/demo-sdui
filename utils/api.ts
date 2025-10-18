@@ -14,7 +14,7 @@ export interface UIScreen {
 }
 
 export async function fetchScreenLayout(screen: string): Promise<UIScreen> {
-  const layouts: Record<string, UIScreen> = {
+  const fallbackLayouts: Record<string, UIScreen> = {
     home: {
       type: "screen",
       title: "Welcome",
@@ -47,7 +47,15 @@ export async function fetchScreenLayout(screen: string): Promise<UIScreen> {
     },
   };
 
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(layouts[screen] || layouts.home), 400);
-  });
+  try {
+    const response = await fetch('https://demo-sdui.tiiny.site/sample.json');
+    if (!response.ok) {
+      throw new Error('Failed to fetch layouts');
+    }
+    const layouts = await response.json();
+    return layouts[screen] || layouts.home;
+  } catch (error) {
+    console.warn('Failed to fetch remote layouts, using fallback:', error);
+    return fallbackLayouts[screen] || fallbackLayouts.home;
+  }
 }

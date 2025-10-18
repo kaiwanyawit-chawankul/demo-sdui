@@ -1,0 +1,32 @@
+{
+  "home": {
+    "type": "screen",
+    "title": "Welcome",
+    "components": [
+      { "type": "text", "value": "👋 Hello from Tinyhost!" },
+      { "type": "image", "url": "https://placekitten.com/300/200" },
+      {
+        "type": "button",
+        "label": "Next",
+        "action": "navigate",
+        "target": "details"
+      }
+    ]
+  },
+  "details": {
+    "type": "screen",
+    "title": "Details Screen",
+    "components": [
+      {
+        "type": "text",
+        "value": "This screen also came from the server JSON."
+      },
+      {
+        "type": "button",
+        "label": "Go Back",
+        "action": "navigate",
+        "target": "home"
+      }
+    ]
+  }
+}
